@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анимированная страница</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+        
+        .animation-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .animation-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .animation-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            color: #ffcc00;
+        }
+        
+        .animated-element {
+            width: 100%;
+            height: 150px;
+            margin: 20px 0;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        #bouncing-ball {
+            background: rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        
+        .ball {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            border-radius: 50%;
+            animation: bounce 1.5s infinite alternate;
+        }
+        
+        #pulsing-circle {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .circle {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        #moving-square {
+            background: rgba(255, 255, 255, 0.2);
+            position: relative;
+        }
+        
+        .square {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(to right, #36d1dc, #5b86e5);
+            animation: move 4s infinite linear;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .btn {
+            background: #ffcc00;
+            color: #333;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:hover {
+            background: #ffdd44;
+            transform: scale(1.05);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Анимации */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes bounce {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(70px);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(0.8);
+                opacity: 0.7;
+            }
+        }
+        
+        @keyframes move {
+            0% {
+                left: 0;
+                transform: rotate(0deg);
+            }
+            50% {
+                left: calc(100% - 70px);
+                transform: rotate(180deg);
+            }
+            100% {
+                left: 0;
+                transform: rotate(360deg);
+            }
+        }
+        
+        @keyframes colorChange {
+            0% { background-color: #6a11cb; }
+            25% { background-color: #2575fc; }
+            50% { background-color: #00b09b; }
+            75% { background-color: #ff4b2b; }
+            100% { background-color: #6a11cb; }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .floating-text {
+            animation: float 3s ease-in-out infinite;
+            display: inline-block;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .animation-card {
+                max-width: 100%;
+            }
+            
+            .btn {
+                display: block;
+                width: 80%;
+                margin: 10px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><span class="floating-text">А</span>нимированная <span class="floating-text">С</span>траница</h1>
+            <p class="subtitle">Демонстрация различных типов анимаций с помощью CSS и JavaScript</p>
+        </header>
+        
+        <div class="animation-section">
+            <div class="animation-card">
+                <h2 class="card-title"><i class="fas fa-basketball-ball"></i> Прыгающий мяч</h2>
+                <p>Анимация прыгающего мяча с помощью ключевых кадров CSS</p>
+                <div class="animated-element" id="bouncing-ball">
+                    <div class="ball"></div>
+                </div>
+            </div>
+            
+            <div class="animation-card">
+                <h2 class="card-title"><i class="fas fa-circle-notch"></i> Пульсирующий круг</h2>
+                <p>Круг, который пульсирует, изменяя размер и прозрачность</p>
+                <div class="animated-element" id="pulsing-circle">
+                    <div class="circle"></div>
+                </div>
+            </div>
+            
+            <div class="animation-card">
+                <h2 class="card-title"><i class="fas fa-square"></i> Движущийся квадрат</h2>
+                <p>Квадрат, который перемещается и вращается одновременно</p>
+                <div class="animated-element" id="moving-square">
+                    <div class="square"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <h2 style="margin-bottom: 20px;">Управление анимациями</h2>
+            <button class="btn" id="colorBtn">Изменить цвет фона</button>
+            <button class="btn" id="toggleBtn">Остановить/Запустить анимации</button>
+            <button class="btn" id="addBtn">Добавить элемент</button>
+        </div>
+        
+        <footer>
+            <p>Создано с помощью HTML, CSS и JavaScript | Все анимации работают в реальном времени</p>
+            <p style="margin-top: 10px;">© 2023 Анимированная страница</p>
+        </footer>
+    </div>
+
+    <script>
+        // Получаем элементы
+        const colorBtn = document.getElementById('colorBtn');
+        const toggleBtn = document.getElementById('toggleBtn');
+        const addBtn = document.getElementById('addBtn');
+        const body = document.body;
+        const animatedElements = document.querySelectorAll('.ball, .circle, .square');
+        
+        let animationsRunning = true;
+        let elementCount = 0;
+        
+        // Изменение цвета фона
+        colorBtn.addEventListener('click', function() {
+            body.style.animation = 'colorChange 5s infinite';
+            setTimeout(() => {
+                body.style.animation = '';
+            }, 5000);
+        });
+        
+        // Остановка/запуск анимаций
+        toggleBtn.addEventListener('click', function() {
+            animatedElements.forEach(element => {
+                if (animationsRunning) {
+                    element.style.animationPlayState = 'paused';
+                    toggleBtn.textContent = 'Запустить анимации';
+                } else {
+                    element.style.animationPlayState = 'running';
+                    toggleBtn.textContent = 'Остановить анимации';
+                }
+            });
+            animationsRunning = !animationsRunning;
+        });
+        
+        // Добавление нового анимированного элемента
+        addBtn.addEventListener('click', function() {
+            elementCount++;
+            
+            // Создаем новый элемент
+            const newElement = document.createElement('div');
+            newElement.className = 'animation-card';
+            newElement.innerHTML = `
+                <h2 class="card-title"><i class="fas fa-star"></i> Новый элемент ${elementCount}</h2>
+                <p>Динамически добавленный элемент с анимацией</p>
+                <div class="animated-element" style="background: rgba(255, 255, 255, 0.2);">
+                    <div class="star" style="width: 60px; height: 60px; background: linear-gradient(to right, #ff9a9e, #fad0c4); clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: float 2s infinite alternate;"></div>
+                </div>
+            `;
+            
+            // Добавляем в секцию анимаций
+            document.querySelector('.animation-section').appendChild(newElement);
+            
+            // Добавляем эффект появления
+            newElement.style.opacity = '0';
+            newElement.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                newElement.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                newElement.style.opacity = '1';
+                newElement.style.transform = 'scale(1)';
+            }, 10);
+        });
+        
+        // Добавляем эффект наведения на карточки
+        document.querySelectorAll('.animation-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 20px rgba(0, 0, 0, 0.2)';
+            });
+        });
+        
+        // Имитация загрузки страницы
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 1s ease';
+            
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
